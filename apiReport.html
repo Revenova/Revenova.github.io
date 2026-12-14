@@ -87,7 +87,7 @@
 </head>
 <body>
     <h2>Revenova API Integration Report
-07 December 2026 at 08:52:26
+14 December 2026 at 08:51:15
 </h2>
     <input type="text" id="myInput" onkeyup="myFunction()" placeholder="Search for API" title="Type in a name">
     <table id="myTable">
@@ -208,7 +208,7 @@
 <td>GET</td>
 </tr>
 <tr>
-<td rowspan=11>CatenaAPI</td>
+<td rowspan=12>CatenaAPI</td>
 <td>CatenaCancelWorkflowOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;">About Information Not Found</td>
 <td>callout: + TMSConfiguration.getNamespacePrefix() + Catena_Telematics</td>
@@ -246,6 +246,12 @@
 </tr>
 <tr>
 <td>CatenaGetWebhooksOperation</td>
+<td height=80px style="border: 1px solid #000; word-wrap: break-word;">About Information Not Found</td>
+<td>callout: + TMSConfiguration.getNamespacePrefix() + Catena_Telematics</td>
+<td>Get</td>
+</tr>
+<tr>
+<td>CatenaGetWorkflowOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;">About Information Not Found</td>
 <td>callout: + TMSConfiguration.getNamespacePrefix() + Catena_Telematics</td>
 <td>Get</td>
@@ -376,11 +382,23 @@
 <td>POST</td>
 </tr>
 <tr>
-<td rowspan=8>DAT_REST_API</td>
+<td rowspan=10>DAT_REST_API</td>
+<td>DATRESTAddConnectionsOperation</td>
+<td height=80px style="border: 1px solid #000; word-wrap: break-word;">About Information Not Found</td>
+<td>https://__appName__.api.dat.com</td>
+<td></td>
+</tr>
+<tr>
 <td>DATRESTContributeRateOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;"><span style="color:SteelBlue; font-weight:bold">Link to Docs: </span>https://developer.dat.com/developer-portal/contributions/contributions/overview/<br> <span style="color:SteelBlue; font-weight:bold">Notes: </span>Posts completed loads' rates to DAT API in exchange for rate credits<br> <span style="color:SteelBlue; font-weight:bold">Name: </span>ContributeRate<br> </td>
 <td>https://__appName__.api.dat.com</td>
 <td>Post</td>
+</tr>
+<tr>
+<td>DATRESTDeleteConnectionsOperation</td>
+<td height=80px style="border: 1px solid #000; word-wrap: break-word;">About Information Not Found</td>
+<td>https://__appName__.api.dat.com</td>
+<td></td>
 </tr>
 <tr>
 <td>DATRESTDeleteLoadPostingsOperation</td>
@@ -1181,7 +1199,7 @@
 <td>POST</td>
 </tr>
 <tr>
-<td rowspan=18>SamsaraAPI</td>
+<td rowspan=19>SamsaraAPI</td>
 <td>SamsaraDeleteRouteOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;"><span style="color:SteelBlue; font-weight:bold">Link to Docs: </span>https://developers.samsara.com/reference/v1deletedispatchroutebyid<br> <span style="color:SteelBlue; font-weight:bold">Notes: </span>Delete a dispatch route and its associated jobs.<br> <span style="color:SteelBlue; font-weight:bold">Name: </span>Delete a route<br> </td>
 <td>https://api.samsara.com/v1/fleet/dispatch/routes/</td>
@@ -1227,6 +1245,12 @@
 <td>SamsaraGetMessagesOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;"><span style="color:SteelBlue; font-weight:bold">Link to Docs: </span>https://developers.samsara.com/reference/v1getmessages<br> <span style="color:SteelBlue; font-weight:bold">Notes: </span>Get all messages<br> <span style="color:SteelBlue; font-weight:bold">Name: </span>Get all messages<br> </td>
 <td>https://api.samsara.com/v1/fleet/messages</td>
+<td>GET</td>
+</tr>
+<tr>
+<td>SamsaraGetRouteOperation</td>
+<td height=80px style="border: 1px solid #000; word-wrap: break-word;"><span style="color:SteelBlue; font-weight:bold">Link to Docs: </span>https://developers.samsara.com/reference/fetchroute<br> <span style="color:SteelBlue; font-weight:bold">Notes: </span>Returns a single route. The legacy version of this endpoint can be found at samsara.com/api-legacy.<br> To use this endpoint, select Read Routes under the Driver Workflow category when creating or editing an API token.<br> <span style="color:SteelBlue; font-weight:bold">Name: </span>Fetch a route<br> </td>
+<td>https://api.samsara.com/fleet/routes/</td>
 <td>GET</td>
 </tr>
 <tr>
@@ -1287,7 +1311,7 @@
 <td>SamsaraUpsertRouteOperation</td>
 <td height=80px style="border: 1px solid #000; word-wrap: break-word;"><span style="color:SteelBlue; font-weight:bold">Link to Docs: </span>https://developers.samsara.com/reference/createroute<br> https://developers.samsara.com/reference/patchroute<br> <span style="color:SteelBlue; font-weight:bold">Notes: </span>Create a route. The legacy version of this endpoint can be found at samsara.com/api-legacy.<br> To use this endpoint, select Write Routes under the Driver Workflow category when creating or editing an API token.<br> Update a route. Note this implementation of patch uses the JSON merge patch proposed standard.<br> This means that any fields included in the patch request will overwrite fields which exist on the target resource.<br> For arrays, this means any array included in the request will replace the array that exists at the specified path, it will not add to the existing array.<br> The legacy version of this endpoint (which uses PUT instead of PATCH) can be found at samsara.com/api-legacy.<br> To use this endpoint, select Write Routes under the Driver Workflow category when creating or editing an API token.<br> <span style="color:SteelBlue; font-weight:bold">Name: </span>Create/Update a route<br> </td>
 <td>https://api.samsara.com/fleet/routes</td>
-<td>POST' : 'PATCH</td>
+<td>PATCH</td>
 </tr>
 <tr>
 <td rowspan=3>TRANSCORE_API</td>
